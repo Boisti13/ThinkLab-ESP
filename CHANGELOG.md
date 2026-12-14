@@ -4,6 +4,11 @@ All notable changes, newest first. Each version is tagged `vX.Y.Z` on `main`.
 
 ## Unreleased
 
+## v0.3.6 — 2026-12-14
+
+### Added
+- **Disks in `status.json`**: `disks` lists each disk from the host's last answer as `{"name":"sda","active":true}` (spinning) or `false` (asleep), so Home Assistant can show them.
+
 ## v0.3.5 — 2026-11-15
 
 ### Added

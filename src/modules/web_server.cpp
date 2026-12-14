@@ -668,7 +668,7 @@ static void handleStatusJson()
         return;
     const bool linkUp = WiFi.isConnected();
     String out;
-    out.reserve(512);
+    out.reserve(768);
     out += "{";
     out += "\"hostname\":\"" + String(HOSTNAME) + "\",";
     out += "\"ip\":\"" + (linkUp ? WiFi.localIP().toString() : String("")) + "\",";
@@ -715,6 +715,17 @@ static void handleStatusJson()
     out += ",\"fan_stalled\":" + String(fanCtrlStalled() ? "true" : "false");
     out += ",\"fan_stall_kicks\":" + String(fanCtrlStallKicks());
 #endif
+    // Disks from the host's last answer: spinning (active) or asleep. Names
+    // are kernel names (sdX, nvmeXnY), so they need no JSON escaping.
+    out += ",\"disks\":[";
+    for (uint8_t i = 0; i < g_host.disk_count; ++i)
+    {
+        const DiskInfo &dk = g_host.disks[i];
+        if (i)
+            out += ",";
+        out += "{\"name\":\"" + String(dk.name) + "\",\"active\":" + String(dk.active ? "true" : "false") + "}";
+    }
+    out += "]";
     out += "}";
     server.sendHeader("Cache-Control", "no-store");
     server.send(200, "application/json", out);
