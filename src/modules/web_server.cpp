@@ -243,7 +243,7 @@ static void handleFanManual()
     const long pct = strtol(arg.c_str(), &end, 10);
     if (arg.length() == 0 || *end != '\0' || pct < 0 || pct > 100)
     {
-        server.send(400, "text/plain", "duty must be 0..100");
+        server.send(400, "text/plain; charset=utf-8", "duty must be 0..100");
         return;
     }
 #if USE_FANCTRL
@@ -270,7 +270,7 @@ static void handleEspReboot()
     if (!checkAuth())
         return;
     wifiOta_RequestReboot();
-    server.send(200, "text/plain", "Reboot requested");
+    server.send(200, "text/plain; charset=utf-8", "Reboot requested");
 }
 
 // ================= HTML PAGES =================
@@ -628,7 +628,7 @@ static void handleUpdateUpload()
         updateBegun = false;
         if (!Update.begin(UPDATE_SIZE_UNKNOWN))
         {
-            server.send(500, "text/plain", "Update.begin() failed");
+            server.send(500, "text/plain; charset=utf-8", "Update.begin() failed");
             return;
         }
         wifiOta_SetInUpload(true);
@@ -637,7 +637,7 @@ static void handleUpdateUpload()
     {
         if (Update.write(up.buf, up.currentSize) != up.currentSize)
         {
-            server.send(500, "text/plain", "Update.write() failed");
+            server.send(500, "text/plain; charset=utf-8", "Update.write() failed");
             wifiOta_SetInUpload(false);
             return;
         }
@@ -648,14 +648,14 @@ static void handleUpdateUpload()
         wifiOta_SetInUpload(false);
         if (updateBegun && Update.end(true))
         {
-            server.send(200, "text/plain", "OK, rebooting…");
+            server.send(200, "text/plain; charset=utf-8", "OK, rebooting…");
             delay(250);
             ESP.restart();
             return;
         }
         else
         {
-            server.send(500, "text/plain", "Update.end() failed");
+            server.send(500, "text/plain; charset=utf-8", "Update.end() failed");
             return;
         }
     }
@@ -764,7 +764,7 @@ void webServerSetup()
     server.onNotFound([]()
                       {
         if (!checkAuth()) return;
-        server.send(404, "text/plain", "Not found"); });
+        server.send(404, "text/plain; charset=utf-8", "Not found"); });
 
     server.begin();
 }

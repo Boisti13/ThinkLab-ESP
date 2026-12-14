@@ -4,6 +4,11 @@ All notable changes, newest first. Each version is tagged `vX.Y.Z` on `main`.
 
 ## Unreleased
 
+## v0.3.7 — 2026-12-14
+
+### Fixed
+- Plain-text answers of the web server (firmware upload, fan and reboot commands, errors) declare UTF-8, so *OK, rebooting…* no longer shows as `rebootingâ€¦` after an upload.
+
 ## v0.3.6 — 2026-12-14
 
 ### Added
